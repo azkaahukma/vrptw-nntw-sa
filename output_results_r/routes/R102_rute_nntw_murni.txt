@@ -1,0 +1,28 @@
+Dataset: R102
+Valid: True | Jumlah truk: 25 | Total jarak: 1975.87
+
+Truk  1 | muatan    102/200 | jarak    81.43 | 1 -> 28 -> 70 -> 89 -> 11 -> 33 -> 71 -> 32 -> 1
+Truk  2 | muatan    126/200 | jarak    58.77 | 1 -> 29 -> 77 -> 80 -> 4 -> 69 -> 81 -> 13 -> 1
+Truk  3 | muatan    112/200 | jarak    43.13 | 1 -> 54 -> 14 -> 95 -> 96 -> 60 -> 1
+Truk  4 | muatan     69/200 | jarak    90.20 | 1 -> 93 -> 43 -> 16 -> 58 -> 98 -> 38 -> 99 -> 101 -> 1
+Truk  5 | muatan     27/200 | jarak    24.36 | 1 -> 41 -> 59 -> 1
+Truk  6 | muatan     27/200 | jarak    35.66 | 1 -> 7 -> 90 -> 53 -> 1
+Truk  7 | muatan     69/200 | jarak    71.58 | 1 -> 19 -> 85 -> 18 -> 6 -> 94 -> 1
+Truk  8 | muatan     34/200 | jarak    53.67 | 1 -> 100 -> 97 -> 61 -> 84 -> 1
+Truk  9 | muatan     95/200 | jarak    68.65 | 1 -> 88 -> 3 -> 75 -> 76 -> 73 -> 22 -> 1
+Truk 10 | muatan     75/200 | jarak    87.23 | 1 -> 74 -> 23 -> 57 -> 5 -> 26 -> 27 -> 1
+Truk 11 | muatan     83/200 | jarak    92.18 | 1 -> 34 -> 82 -> 21 -> 2 -> 51 -> 78 -> 1
+Truk 12 | muatan     73/200 | jarak   123.85 | 1 -> 63 -> 12 -> 91 -> 67 -> 35 -> 1
+Truk 13 | muatan     83/200 | jarak    89.13 | 1 -> 46 -> 9 -> 47 -> 49 -> 83 -> 8 -> 1
+Truk 14 | muatan     55/200 | jarak    91.51 | 1 -> 31 -> 52 -> 10 -> 36 -> 1
+Truk 15 | muatan     90/200 | jarak    72.72 | 1 -> 62 -> 87 -> 92 -> 86 -> 1
+Truk 16 | muatan     61/200 | jarak   100.78 | 1 -> 15 -> 45 -> 39 -> 44 -> 1
+Truk 17 | muatan     15/200 | jarak    87.74 | 1 -> 30 -> 79 -> 25 -> 1
+Truk 18 | muatan     37/200 | jarak    99.81 | 1 -> 17 -> 55 -> 1
+Truk 19 | muatan     49/200 | jarak   106.01 | 1 -> 64 -> 65 -> 50 -> 1
+Truk 20 | muatan     87/200 | jarak   103.48 | 1 -> 40 -> 24 -> 68 -> 56 -> 1
+Truk 21 | muatan      5/200 | jarak    57.72 | 1 -> 42 -> 1
+Truk 22 | muatan     44/200 | jarak    74.28 | 1 -> 48 -> 20 -> 1
+Truk 23 | muatan      5/200 | jarak    82.80 | 1 -> 37 -> 1
+Truk 24 | muatan     15/200 | jarak    79.32 | 1 -> 72 -> 1
+Truk 25 | muatan     20/200 | jarak    99.86 | 1 -> 66 -> 1

@@ -1,0 +1,8 @@
+# file sistem / cache
+.DS_Store
+__pycache__/
+*.pyc
+*.tmp
+
+# catatan proses saat menjalankan eksperimen
+logs/
