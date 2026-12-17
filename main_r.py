@@ -73,16 +73,13 @@ def run_experiment_single_r(filepath, output_dir="output_results_r"):
     _, final_cost, final_vehicles = instance.evaluate_solution(best_routes)
 
     improvement_pct = ((init_cost - final_cost) / init_cost) * 100.0 if init_cost > 0 else 0.0
-    # BKS bersifat hierarkis (truk dulu, baru jarak), jadi gap jarak
-    # hanya adil dibandingkan kalau jumlah truknya SAMA dengan BKS.
+    # Gap jarak selalu dihitung. Catatan: jika jumlah truk berbeda dengan BKS,
+    # gap negatif BUKAN berarti lebih baik (BKS dinilai dari truk dulu, baru jarak).
     selisih_truk = final_vehicles - bks['veh']
-    if bks['dist'] > 0 and selisih_truk == 0:
-        # BKS ditulis 2 desimal, jadi jarak hasil juga dibulatkan 2 desimal sebelum dibandingkan
-        gap_bks_pct = ((round(final_cost, 2) - bks['dist']) / bks['dist']) * 100.0
-        gap_bks_pct = round(gap_bks_pct, 4) + 0.0  # ubah -0.0 jadi 0.0
-    else:
-        gap_bks_pct = None
-    gap_txt = f"{gap_bks_pct:.2f}%" if gap_bks_pct is not None else f"n/a (selisih truk {selisih_truk:+d})"
+    # BKS ditulis 2 desimal, jadi jarak hasil juga dibulatkan 2 desimal sebelum dibandingkan
+    gap_bks_pct = ((round(final_cost, 2) - bks['dist']) / bks['dist']) * 100.0
+    gap_bks_pct = round(gap_bks_pct, 4) + 0.0  # ubah -0.0 jadi 0.0
+    gap_txt = f"{gap_bks_pct:.2f}%" + (f" (selisih truk {selisih_truk:+d})" if selisih_truk else "")
 
     print(f"   [Solusi SA]   Kendaraan: {final_vehicles} (Target BKS: {bks['veh']}) | Total Jarak: {final_cost:.2f}")
     print(f"   [Performa]    Penghematan SA: {improvement_pct:.2f}% | Gap thd BKS: {gap_txt} | Waktu: {elapsed_time:.2f} dtk")
@@ -121,7 +118,7 @@ def run_experiment_single_r(filepath, output_dir="output_results_r"):
         'Truk BKS': bks['veh'],
         'Jarak BKS': bks['dist'],
         'Selisih Truk thd BKS': selisih_truk,
-        'Gap thd BKS (%)': round(gap_bks_pct, 2) if gap_bks_pct is not None else None,
+        'Gap thd BKS (%)': round(gap_bks_pct, 2),
         'Waktu Komputasi (detik)': round(elapsed_time, 2)
     }
 

@@ -3,7 +3,8 @@ Merangkum hasil multi-run (output_multirun/runs/*.json).
 
 Aturan:
 - Solusi TERBAIK dipilih secara hierarkis: truk paling sedikit, lalu jarak terpendek.
-- Gap jarak thd BKS hanya dihitung jika jumlah truk SAMA dengan BKS.
+- Gap jarak thd BKS selalu dihitung. Jika jumlah truk berbeda dengan BKS,
+  gap negatif bukan berarti lebih baik (lihat kolom Selisih Truk).
 - Rata-rata jarak "sebanding" hanya dihitung dari run yang jumlah truknya sama
   dengan solusi terbaik (supaya tidak mencampur jumlah truk yang berbeda).
 
@@ -78,7 +79,6 @@ def main():
         init_v, init_d = int(best["init_vehicles"]), float(best["init_distance"])
         raw_v, raw_d = nntw_raw.get(name, (None, None))
         sel_best = int(best["vehicles"]) - b["veh"]
-        all_bks_veh = bool((g["vehicles"] == b["veh"]).all())
 
         rekap.append({
             "Dataset": name,
@@ -98,7 +98,7 @@ def main():
             "Truk BKS": b["veh"],
             "Jarak BKS": b["dist"],
             "Selisih Truk Terbaik thd BKS": sel_best,
-            "Gap Terbaik thd BKS (%)": gap_pct(best["distance"], b["dist"]) if sel_best == 0 else None,
+            "Gap Terbaik thd BKS (%)": gap_pct(best["distance"], b["dist"]),
             # --- konsistensi ---
             "Rata-rata Truk": round(g["vehicles"].mean(), 2),
             "Run dgn Truk = Terbaik": len(same),
@@ -106,7 +106,7 @@ def main():
             "Std Jarak (Truk = Terbaik)": round(st.stdev(same), 2) if len(same) > 1 else 0.0,
             "Rata-rata Jarak (Semua Run)": round(st.mean(d_all), 2),
             "Penghematan Rata-rata (%)": round((init_d - st.mean(d_all)) / init_d * 100, 2),
-            "Gap Rata-rata thd BKS (%)": gap_pct(st.mean(d_all), b["dist"]) if all_bks_veh else None,
+            "Gap Rata-rata thd BKS (%)": gap_pct(st.mean(d_all), b["dist"]),
             "Run dgn Truk = BKS": int((g["vehicles"] == b["veh"]).sum()),
             "Truk Terburuk": int(worst["vehicles"]),
             "Jarak Terburuk": round(worst["distance"], 2),
@@ -128,9 +128,11 @@ def main():
             "Total Truk SA Terbaik": int(g["Truk SA Terbaik"].sum()),
             "Total Truk BKS": int(g["Truk BKS"].sum()),
             "Instans Truk = BKS": int((g["Selisih Truk Terbaik thd BKS"] == 0).sum()),
-            "Instans Mencapai BKS (Gap 0%)": int((g["Gap Terbaik thd BKS (%)"] == 0).sum()),
-            "Rata-rata Gap Terbaik (%) *": round(g["Gap Terbaik thd BKS (%)"].mean(), 2)
-                if g["Gap Terbaik thd BKS (%)"].notna().any() else None,
+            "Instans Mencapai BKS (Gap 0%)": int(((g["Gap Terbaik thd BKS (%)"] == 0)
+                                                   & (g["Selisih Truk Terbaik thd BKS"] == 0)).sum()),
+            "Rata-rata Gap Terbaik (%)": round(g["Gap Terbaik thd BKS (%)"].mean(), 2),
+            "Rata-rata Gap Terbaik, Truk = BKS (%)": round(
+                g.loc[g["Selisih Truk Terbaik thd BKS"] == 0, "Gap Terbaik thd BKS (%)"].mean(), 2),
             "Rata-rata Penghematan Terbaik (%)": round(g["Penghematan Terbaik (%)"].mean(), 2),
             "Rata-rata Penghematan Rata-rata (%)": round(g["Penghematan Rata-rata (%)"].mean(), 2),
             "Rata-rata Waktu (detik)": round(g["Rata-rata Waktu (detik)"].mean(), 2),
@@ -174,7 +176,7 @@ def main():
     print("=== 1. HASIL TERBAIK ===");        print(t1.to_string(index=False))
     print("\n=== 2. KONSISTENSI ===");        print(t2.to_string(index=False))
     print("\n=== 3. RINGKASAN KELOMPOK ===");  print(ring.to_string(index=False))
-    print("* Rata-rata gap hanya dari instans yang jumlah truknya sama dengan BKS.")
+    print("Catatan: gap negatif terjadi bila truk lebih banyak dari BKS; itu bukan berarti lebih baik.")
     print(f"\nTersimpan: {OUT}/rekap_multirun.csv, {OUT}/semua_run.csv, {xlsx}")
 
 

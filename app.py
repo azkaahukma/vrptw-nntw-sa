@@ -177,11 +177,10 @@ def metric_row(inst_name, veh, dist):
     c1.metric("Jumlah truk", veh, delta=f"{sel:+d} dari BKS" if sel else "= BKS", delta_color="inverse")
     c2.metric("Total jarak", fmt(dist))
     c3.metric("BKS", f"{b['veh']} truk / {fmt(b['dist'])}")
-    if sel == 0:
-        gap = (round(dist, 2) - b["dist"]) / b["dist"] * 100
-        c4.metric("Gap jarak thd BKS", f"{fmt(gap + 0.0)}%")
-    else:
-        c4.metric("Gap jarak thd BKS", "n/a", help="Gap jarak hanya adil dibandingkan jika jumlah truk sama dengan BKS.")
+    gap = round((round(dist, 2) - b["dist"]) / b["dist"] * 100, 4) + 0.0
+    c4.metric("Gap jarak thd BKS", f"{fmt(gap)}%",
+              help=None if sel == 0 else "Jumlah truk berbeda dengan BKS. Gap negatif bukan berarti lebih baik, "
+                                         "karena BKS dinilai dari jumlah truk dulu, baru jarak.")
 
 
 # ---------------------------------------------------------------- UI
@@ -205,7 +204,7 @@ with tab1:
     c1.metric("Jumlah instans", len(rekap))
     c2.metric("Run per instans", n_run)
     c3.metric("Instans dengan truk = BKS", f"{(rekap['Selisih Truk Terbaik thd BKS'] == 0).sum()} / {len(rekap)}")
-    c4.metric("Instans mencapai BKS (gap 0%)", f"{(rekap['Gap Terbaik thd BKS (%)'] == 0).sum()} / {len(rekap)}")
+    c4.metric("Instans mencapai BKS (gap 0%)", f"{((rekap['Gap Terbaik thd BKS (%)'] == 0) & (rekap['Selisih Truk Terbaik thd BKS'] == 0)).sum()} / {len(rekap)}")
 
     st.subheader("Ringkasan per kelompok")
     ring = []
@@ -219,7 +218,7 @@ with tab1:
             "Truk SA Terbaik": int(g["Truk SA Terbaik"].sum()),
             "Truk BKS": int(g["Truk BKS"].sum()),
             "Instans Truk = BKS": f"{(g['Selisih Truk Terbaik thd BKS'] == 0).sum()}/{len(g)}",
-            "Mencapai BKS": f"{(g['Gap Terbaik thd BKS (%)'] == 0).sum()}/{len(g)}",
+            "Mencapai BKS": f"{((g['Gap Terbaik thd BKS (%)'] == 0) & (g['Selisih Truk Terbaik thd BKS'] == 0)).sum()}/{len(g)}",
             "Rata-rata Penghematan (%)": round(g["Penghematan Terbaik (%)"].mean(), 2),
             "Rata-rata Waktu (menit)": round(g["Rata-rata Waktu (detik)"].mean() / 60, 1),
         })
@@ -259,7 +258,8 @@ with tab1:
              "Rata-rata Truk", "Rata-rata Jarak ± Std", "Run Truk = BKS", "Rata-rata Waktu (detik)"]
     st.dataframe(tabel[kolom], hide_index=True, width="stretch")
     st.caption("Kolom 'SA Terbaik' adalah hasil terbaik dari 5 run (truk paling sedikit, lalu jarak terpendek). "
-               "Gap kosong berarti jumlah truk berbeda dengan BKS, sehingga jarak tidak sebanding. "
+               "Gap negatif terjadi pada instans yang memakai truk lebih banyak dari BKS, jadi bukan berarti lebih baik; "
+               "baca bersama kolom Selisih Truk. "
                "'Rata-rata Jarak ± Std' dihitung dari run yang jumlah truknya sama dengan hasil terbaik. "
                "Hasil setiap seed dapat dilihat di tab Peta Rute.")
 
