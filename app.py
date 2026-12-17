@@ -51,8 +51,14 @@ def get_instance(name):
 
 
 @st.cache_data
+def _read_rekap(path, mtime):
+    # mtime ikut jadi kunci cache -> kalau file CSV diperbarui, data dibaca ulang
+    return pd.read_csv(path)
+
+
 def load_rekap():
-    return pd.read_csv(p("output_multirun", "rekap_multirun.csv"))
+    path = p("output_multirun", "rekap_multirun.csv")
+    return _read_rekap(path, os.path.getmtime(path))
 
 
 @st.cache_data
